@@ -1,7 +1,19 @@
 
-![WhatsApp Image 2026-01-23 at 21 06 05](https://github.com/user-attachments/assets/7b804316-f4fd-4c9f-bc61-1957d834bac2)
-![WhatsApp Image 2026-01-23 at 21 06 07](https://github.com/user-attachments/assets/c6516b69-feaf-477d-a28f-caf010ea238b)
-![WhatsApp Image 2026-01-23 at 21 06 06](https://github.com/user-attachments/assets/74dcd853-92fa-4a8a-8be4-ed56dac0c7f9)
+<p align="center">
+  <table align="center">
+    <tr>
+      <td>
+        <img src="https://github.com/user-attachments/assets/7b804316-f4fd-4c9f-bc61-1957d834bac2" width="250" alt="ync screen 1">
+      </td>
+      <td>
+        <img src="https://github.com/user-attachments/assets/c6516b69-feaf-477d-a28f-caf010ea238b" width="250" alt="ync screen 2">
+      </td>
+      <td>
+        <img src="https://github.com/user-attachments/assets/74dcd853-92fa-4a8a-8be4-ed56dac0c7f9" width="250" alt="ync screen 3">
+      </td>
+    </tr>
+  </table>
+</p>
 
 # Ync VPN
 
