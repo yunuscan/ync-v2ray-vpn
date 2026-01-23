@@ -1,16 +1,107 @@
-# ync_v2ray
+# Ync VPN
 
-A new Flutter project.
+A lightweight V2Ray client for Android built with Flutter. Access the internet freely using V2Ray protocols with SNI-based tunneling.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- **Multi-Protocol Support**: VLESS, VMess, Trojan, Shadowsocks
+- **Reality Protocol**: Full support for VLESS Reality with uTLS fingerprinting
+- **Subscription Support**: Import configs from subscription URLs with auto-refresh
+- **QR Code Scanner**: Quickly add servers by scanning QR codes
+- **Connection Stats**: Real-time upload/download speed and ping monitoring
+- **Clean UI**: Modern glassmorphism design with dark theme
 
-A few resources to get you started if this is your first Flutter project:
+## Supported Protocols
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+| Protocol | Status |
+|----------|--------|
+| VLESS + Reality | Supported |
+| VLESS + TLS | Supported |
+| VMess | Supported |
+| Trojan | Supported |
+| Shadowsocks | Supported |
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Installation
+
+1. Download the latest APK from [Releases](https://github.com/yunuscan/ync-v2ray-vpn/releases)
+2. Install on your Android device
+3. Add your V2Ray config via URL, QR code, or subscription
+
+## Build from Source
+
+```bash
+git clone https://github.com/yunuscan/ync-v2ray-vpn.git
+cd ync-v2ray-vpn
+flutter pub get
+flutter build apk --release
+```
+
+## Requirements
+
+- Android 5.0 (API 21) or higher
+- VPN permission
+
+## Tech Stack
+
+- Flutter 3.x
+- flutter_v2ray_client (Xray-core)
+- Provider for state management
+
+## License
+
+MIT License
+
+---
+
+# Ync VPN (Türkçe)
+
+Flutter ile geliştirilmiş hafif bir V2Ray istemcisi. SNI tabanlı tünelleme ile V2Ray protokollerini kullanarak internete sınırsız erişim sağlar.
+
+## Özellikler
+
+- **Çoklu Protokol Desteği**: VLESS, VMess, Trojan, Shadowsocks
+- **Reality Protokolü**: uTLS parmak izi ile VLESS Reality tam desteği
+- **Abonelik Desteği**: Abonelik URL'lerinden otomatik yenileme ile yapılandırma içe aktarma
+- **QR Kod Tarayıcı**: QR kod tarayarak hızlıca sunucu ekleme
+- **Bağlantı İstatistikleri**: Gerçek zamanlı yükleme/indirme hızı ve ping izleme
+- **Temiz Arayüz**: Koyu tema ile modern cam efekti tasarımı
+
+## Desteklenen Protokoller
+
+| Protokol | Durum |
+|----------|-------|
+| VLESS + Reality | Destekleniyor |
+| VLESS + TLS | Destekleniyor |
+| VMess | Destekleniyor |
+| Trojan | Destekleniyor |
+| Shadowsocks | Destekleniyor |
+
+## Kurulum
+
+1. [Releases](https://github.com/yunuscan/ync-v2ray-vpn/releases) sayfasından son APK'yı indirin
+2. Android cihazınıza yükleyin
+3. V2Ray yapılandırmanızı URL, QR kod veya abonelik ile ekleyin
+
+## Kaynak Koddan Derleme
+
+```bash
+git clone https://github.com/yunuscan/ync-v2ray-vpn.git
+cd ync-v2ray-vpn
+flutter pub get
+flutter build apk --release
+```
+
+## Gereksinimler
+
+- Android 5.0 (API 21) veya üstü
+- VPN izni
+
+## Teknoloji
+
+- Flutter 3.x
+- flutter_v2ray_client (Xray-core)
+- Provider ile durum yönetimi
+
+## Lisans
+
+MIT Lisansı
