@@ -96,8 +96,12 @@ class V2RayController extends ChangeNotifier {
   List<Map<String, String>> get savedConfigs => _savedConfigs;
 
   V2RayController() {
-    _initV2Ray();
-    loadSavedConfigs();
+    _initialize();
+  }
+
+  Future<void> _initialize() async {
+    await _initV2Ray();
+    await loadSavedConfigs();
   }
 
   Future<void> _initV2Ray() async {
@@ -122,6 +126,9 @@ class V2RayController extends ChangeNotifier {
             list.map((e) => Map<String, String>.from(jsonDecode(e))).toList();
         notifyListeners();
       }
+      
+      // Load last selected config
+      await _loadLastSelectedConfig(prefs);
     } catch (_) {}
   }
 
@@ -209,10 +216,79 @@ class V2RayController extends ChangeNotifier {
     await prefs.setStringList('v2ray_configs', stringList);
   }
 
+  Future<void> _loadLastSelectedConfig(SharedPreferences prefs) async {
+    try {
+      final lastConfig = prefs.getString('last_selected_config');
+      print('DEBUG: Loading last config: $lastConfig');
+      if (lastConfig != null && lastConfig.isNotEmpty) {
+        _config = lastConfig.trim();
+        _currentSubscriptionInfo = null;
+        
+        // Process config without calling setConfig to avoid saving again
+        if (_config.startsWith("http://") || _config.startsWith("https://")) {
+          _serverName = "FETCHING SUBSCRIPTION...";
+          notifyListeners();
+          try {
+            final infoFuture = SubscriptionService.fetchSubscriptionInfo(_config);
+            final result = await SubscriptionService.fetchSubscription(_config);
+            _currentSubscriptionInfo = await infoFuture;
+            if (result != null && result.configs.isNotEmpty) {
+              final firstConfig = result.configs.first;
+              _jsonConfig = firstConfig.jsonConfig;
+              _serverName = firstConfig.remark;
+            } else {
+              _serverName = "SUB LOAD FAILED";
+              _jsonConfig = "";
+            }
+          } catch (_) {
+            _serverName = "SUB LOAD FAILED";
+            _jsonConfig = "";
+          }
+        } else if (_config.startsWith("vless://") ||
+            _config.startsWith("vmess://") ||
+            _config.startsWith("trojan://") ||
+            _config.startsWith("ss://")) {
+          try {
+            final parser = V2ray.parseFromURL(_config);
+            _serverName = parser.remark.isNotEmpty ? parser.remark : "V2Ray Server";
+            parser.inbound['sniffing'] = {
+              "enabled": true,
+              "destOverride": ["http", "tls", "quic"],
+              "metadataOnly": false,
+              "routeOnly": false
+            };
+            parser.inbound['port'] = 10808;
+            _jsonConfig = parser.getFullConfiguration();
+          } catch (_) {
+            _extractServerName(_config);
+          }
+        }
+        notifyListeners();
+      }
+    } catch (_) {}
+  }
+
+  Future<void> _saveLastSelectedConfig(String config) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('last_selected_config', config);
+      print('DEBUG: Saved last config: ${config.length > 50 ? config.substring(0, 50) + "..." : config}');
+    } catch (e) {
+      print('DEBUG: Error saving last config: $e');
+    }
+  }
+
   Future<void> clearCurrentConfig() async {
     _config = "";
     _jsonConfig = "";
     _serverName = "VLESS // REALITY";
+    
+    // Clear last selected config
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove('last_selected_config');
+    } catch (_) {}
+    
     notifyListeners();
   }
 
@@ -266,6 +342,9 @@ class V2RayController extends ChangeNotifier {
     if (config.isEmpty) return;
     _config = config.trim();
     _currentSubscriptionInfo = null;
+    
+    // Save as last selected config (fire and forget)
+    _saveLastSelectedConfig(_config);
 
     // Handle Subscription URL (HTTP/HTTPS)
     if (_config.startsWith("http://") || _config.startsWith("https://")) {
