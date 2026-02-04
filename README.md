@@ -1,4 +1,30 @@
-# Ync VPN
+
+<p align="center">
+  <table align="center">
+    <tr>
+      <td>
+        <img src="https://github.com/user-attachments/assets/7b804316-f4fd-4c9f-bc61-1957d834bac2" width="250" alt="ync screen 1">
+      </td>
+      <td>
+        <img src="https://github.com/user-attachments/assets/c6516b69-feaf-477d-a28f-caf010ea238b" width="250" alt="ync screen 2">
+      </td>
+      <td>
+        <img src="https://github.com/user-attachments/assets/74dcd853-92fa-4a8a-8be4-ed56dac0c7f9" width="250" alt="ync screen 3">
+      </td>
+    </tr>
+  </table>
+</p>
+Try It Out
+If you would like to test the performance and connectivity of ync yourself, you can use the following subscription link. Simply copy and paste it into the app's configuration or subscription field:
+
+### Test Connection
+
+Please copy the link below and paste it into the application:
+
+```text
+https://138.68.95.178:2096/sub/7f6dv38fna4s5ltr
+````
+### Ync VPN
 
 A lightweight V2Ray client for Android built with Flutter. Access the internet freely using V2Ray protocols with SNI-based tunneling.
 
@@ -52,7 +78,11 @@ flutter build apk --release
 MIT License
 
 ---
-
+### Test Bağlantısı 
+Denemek isterseniz ücretsiz vless sunucu linki, uygulamaya yapıştır kullan.
+```text
+https://138.68.95.178:2096/sub/7f6dv38fna4s5ltr
+````
 # Ync VPN (Türkçe)
 
 Flutter ile geliştirilmiş hafif bir V2Ray istemcisi. SNI tabanlı tünelleme ile V2Ray protokollerini kullanarak internete sınırsız erişim sağlar.
@@ -102,6 +132,3 @@ flutter build apk --release
 - flutter_v2ray_client (Xray-core)
 - Provider ile durum yönetimi
 
-## Lisans
-
-MIT Lisansı
